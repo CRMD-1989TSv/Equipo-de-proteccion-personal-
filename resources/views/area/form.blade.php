@@ -3,7 +3,7 @@
 <div class="row ">
     <div class="col-md-12  ">
         <div class="card ">
-            <div class="card-header mb-3"  style="background-color: #FF771F; color: white;">{{ __('Registro Area') }}</div>
+            <div class="card-header mb-3"  style="background-color: #1f93ffff; color: white;">{{ __('Registro Area') }}</div>
             <div class="card-body">
                 <form>
                     <div >
@@ -12,7 +12,7 @@
                     </div>
                     <br>
                     <div >
-                        <label for="areaDepartamento" class="form-label">Área de Departamento:</label>
+                        <label for="areaDepartamento" class="form-label">Departamento:</label>
                         <select class="form-select" aria-label="Default select example"name="areaDepartamento" id="areaDepartamento">
                             @foreach ($departamento as $dato)
                                 <option value="{{ $dato->id }}">{{ $dato->departamentoNombre }}</option>

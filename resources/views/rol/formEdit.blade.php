@@ -16,15 +16,17 @@
                                 <label for="usuarioRol" class="form-label">Rol:</label>
                                 <select class="form-select mb-3" aria-label="Default select example" name="role" id="role"required>
                                    
-                                        <option value="superAdmin">Súper Adminstrador</option>
-                                        <option value="admin">Admin</option>
-                                        <option value="conductor">Conductor</option>
+                                        <option value="superAdmin">Súper adminstrador</option>
+                                        <option value="admin">Administrador</option>
+                                        <option value="empleado">Empleado</option>
                                    
                                 </select>
                             </div>
                             <br>
                         <div class="text-center">
-                            <input class="btn btn-primary" type="submit">
+                            <button class="btn btn-success" type="submit">
+                             <i class="fa fa-save"></i> Actualizar
+                            </button>
                         </div>
                     </div>
                 </div>

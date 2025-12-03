@@ -2,7 +2,7 @@
 <div class="row">
     <div class="col-md-12">
         <div class="card ">
-            <div class="card-header mb-3 " style="background-color: #FF771F; color: white;">Registro Empleado</div>
+            <div class="card-header mb-3 " style="background-color: #1fb1ffff; color: white;">Registro Empleado</div>
             <div class="card-body">
                
                 <form>
@@ -28,6 +28,21 @@
                                 <option value="{{ $dato->id }}">{{ $dato->departamentoNombre }}</option>
                             @endforeach
                         </select>
+                    </div>
+                    <br>
+                    <div >
+                        <label for="empleadoArea" class="form-label">Area:</label>
+                        <select class="form-select" aria-label="Default select example" name="empleadoArea" id="empleadoArea"required>
+                            @foreach ($area as $dato)
+                                <option value="{{ $dato->id }}">{{ $dato->areaNombre }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <br>
+                    <div>
+                        <br>
+                        <label for="empleadoUnidad" class="form-label">Unidad:</label>
+                        <input type="text" class="form-control" name="empleadoUnidad" id="empleadoUnidad" placeholder=""required>
                     </div>
                     <br>
                     <div class="mb-3 text-center">

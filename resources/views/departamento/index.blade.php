@@ -39,17 +39,17 @@
 <div class="row">
     <div class="col-md-12">
         <div class="card border-secondary mb-3">
-            <div class="card-header"style="background-color: #FF771F; color: white;">{{ __('Departamentos') }}</div>
+            <div class="card-header"style="background-color: #1f93ffff; color: white;">{{ __('Departamentos') }}</div>
             <div class="card-body">
                 <div class="table-responsive">
                     <table id="tablaDepartamento" class="table table-striped custom-table">
                         <thead>
-                            <tr style="background-color: #FF771F; color: white;">
+                            <tr style="background-color: #1f93ffff; color: white;">
                                 <th>Departamento</th>
-                                <th>CC</th>
+                                <th>No. Registro</th>
                                 <th>Descripción</th>
-                                <th>Operación</th>
-                                <th>Acciones</th>
+                                <th>Area</th>
+                                <th>Editar</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -58,12 +58,18 @@
                                     <td>{{ $dato->departamentoNombre }}</td>
                                     <td>{{ $dato->departamentoCC }}</td>
                                     <td>{{ $dato->departamentoDescripcion }}</td>
-                                    <td>{{ $dato->departamentoArea }}</td>
+                                    <td>
+                                        @foreach ($area as $datoAr)
+                                            @if ($dato->departamentoArea == $datoAr->id)
+                                                {{ $datoAr->areaNombre }}
+                                            @endif
+                                        @endforeach                        
+                                    </td>
                                     <td>
                                         <div class="container1">
                                             <a class="btn btn-primary" data-bs-toggle="modal"
                                                 data-bs-target="#modalD{{ $dato->departamentoCC }}">
-                                                <i class="fas fa-pen-square" style="color: #fafafa;"></i>
+                                                <i class="fa-solid fa-pen-to-square" style="color: #163edfff;"></i>
                                             </a>
                                         </div>
                                         <style>

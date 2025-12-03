@@ -28,7 +28,7 @@
     }
 
     .h1 {
-        color: #FF771F;
+        color: #1192e7ff;
         font-family: sans-serif;
     }
 
@@ -90,11 +90,11 @@
         <td>
             <table bgcolor="#ffffff" width="100%" class="content" align="center" cellpadding="0" cellspacing="0" border="0">
                 <tr>
-                    <td bgcolor="#242424" class="header">
+                    <td bgcolor="#359ad4ff" class="header">
                         <table width="100%" align="left" border="0" cellpadding="0" cellspacing="0">
                             <tr>
                                 <td height="70" style="padding: 0 2px 2px 0;">
-                                    <img class="fix" src="css/LogoBlanco.png" width="100" height="100" border="0" alt="" />
+                                    <img src="{{ asset('img/ipletrasblco.png') }}" width="100" height="100" alt="Logo" />
                                 </td>
                             </tr>
                         </table>
@@ -105,12 +105,12 @@
                                     <table width="100%" border="0" cellspacing="0" cellpadding="0">
                                         <tr>
                                             <td class="subhead" style="padding: 0 0 0 3px;">
-                                                Nuevo
+                                                Nueva Solicitud
                                             </td>
                                         </tr>
                                         <tr>
                                             <td class="h1" style="padding: 5px 0 0 0;">
-                                                Vale de combustible
+                                                Vale de EPP
                                             </td>
                                         </tr>
                                     </table>
@@ -127,10 +127,11 @@
                                     {{$vale->valeSolicitante}}
                                 </td>
                             </tr>
+                            <br>
                             <tr>
                                 <td class="bodycopy">
-                                    El colaborador ha solicitado <strong> {{$vale->valeCantidad}} </strong> de combustible para el vehiculo con <strong> Numero Economico {{$vale->valeEconomico}} </strong>
-                                    con <strong> {{$vale->valeKilometraje}} km</strong>.
+                                    El colaborador con <strong> Numero de Registro {{$vale->valeNumero}} </strong> ha solicitado Equipo de Proteccion Personal (EPP)  <strong> {{$vale->valeUnidades}} </strong>
+                                    por Motivo de <strong> {{$vale->valeMotivo}}</strong>.
                                 </td>
                             </tr>
                         </table>
@@ -151,10 +152,10 @@
                                     <table width="100%" border="0" cellspacing="0" cellpadding="0">
                                         <tr>
                                             <td style="padding: 20px 0 0 0;">
-                                                <table class="buttonwrapper" bgcolor="#FF771F" border="0" cellspacing="0" cellpadding="0">
+                                                <table class="buttonwrapper" bgcolor="#c3ddf9ff" border="0" cellspacing="0" cellpadding="0">
                                                     <tr>
                                                         <td class="button" height="45">
-                                                            <a href="{{ url('/valeCombustible')}}">Ver Vale</a>
+                                                            <a href="{{ url('/valeEquipo')}}">Ver Vale</a>
                                                         </td>
                                                     </tr>
                                                 </table>
@@ -167,11 +168,11 @@
                     </td>
                 </tr>
                 <tr>
-                    <td class="footer" bgcolor="#242424">
+                    <td class="footer" bgcolor="#30a0ebff">
                         <table width="100%" border="0" cellspacing="0" cellpadding="0">
                             <tr>
                                 <td align="center" class="footercopy">
-                                    Servicios y Equipos TOPO S.A. de C.V<br />
+                                    Ip Links Telecomunicaciones<br />
                                 </td>
                             </tr>
                         </table>

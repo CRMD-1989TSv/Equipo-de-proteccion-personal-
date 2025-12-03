@@ -6,19 +6,23 @@
     padding: 42px 50px;
     color: rgb(10, 10, 10);
     box-sizing: border-box;
-    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0);
     border-radius: 10px;
     z-index: 0;
     
-        background-color: rgba(255, 255, 255,.9); /* Cambia el valor del último número (0.9) para ajustar la opacidad */
+background-color: rgba(255, 255, 255, 0); 
+/* Cambia el valor del último número (0.9) para ajustar la opacidad */
     
     
 }
 
 body {
-    background-image: url('/img/consumo.jpeg');
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center center;
-    height: 100vh;
+    background-image: url('/img/fresnillo-plcminera-fresnillo.jpg');
+    margin: 0; /* elimina márgenes del body */
+    background-size: cover;       /* que cubra todo */
+    background-repeat: no-repeat; /* sin repetición */
+    background-position: center;  /* centrada */
+    background-attachment: fixed; /* se queda fija al hacer scroll */
+    min-height: 50vh;            /* siempre ocupa al menos la pantalla */
+    width: 100%;                  /* evita espacios laterales */
 }

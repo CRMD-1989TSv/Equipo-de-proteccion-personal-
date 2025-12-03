@@ -5,9 +5,10 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\empleado;
 use App\Models\departamentos;
-use App\Models\vehiculos;
 use App\Models\area;
 use App\Models\User;
+use App\Models\Epp;
+
 
 class PanelAdminController extends Controller
 {
@@ -21,10 +22,10 @@ class PanelAdminController extends Controller
     {
         $empleado = empleado::all();
         $departamento = departamentos::all();
-        $vehiculo = vehiculos::all();
+        $epps = Epp::all();
         $area = area::all();
         $usuario = User::all();
-       return view('adminPanel.index', compact('empleado', 'departamento','vehiculo','area','usuario'));
+       return view('adminPanel.index', compact('empleado', 'departamento','epps','area','usuario'));
     }
 
     /**

@@ -1,10 +1,10 @@
 .container {
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.5), rgba(255, 255, 255, 0.1));
+    background: linear-gradient(to top, rgb(0, 0, 0), rgba(255, 255, 255, 0));
     border-radius: 16px;
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
-    backdrop-filter: blur(9.7px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 2);
+    backdrop-filter: blur(9.0px);
     -webkit-backdrop-filter: blur(9.7px);
-    border: 2px solid rgba(255, 255, 255, 0.47);
+    border: 2px solid rgba(255, 255, 255, 0);
     font-weight: bold;
     color: white;
 }
@@ -34,4 +34,15 @@
 .btn:hover {
     background-color: whitesmoke;
     color: green;
+}
+
+body {
+    background-image: url('/img/epp.jpg');
+    margin: 0; /* elimina márgenes del body */
+    background-size: cover;       /* que cubra todo */
+    background-repeat: no-repeat; /* sin repetición */
+    background-position: center;  /* centrada */
+    background-attachment: fixed; /* se queda fija al hacer scroll */
+    min-height: 100vh;            /* siempre ocupa al menos la pantalla */
+    width: 100%;                  /* evita espacios laterales */
 }

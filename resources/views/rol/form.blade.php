@@ -2,7 +2,7 @@
 <div class="row">
     <div class="col-md-12">
         <div class="card ">
-            <div class="card-header mb-3 " style="background-color: #FF771F; color: white;">Registro Empleado</div>
+            <div class="card-header mb-3 " style="background-color: #1492ecff; color: white;">Registro Empleado</div>
             <div class="card-body">
                
                 <form>

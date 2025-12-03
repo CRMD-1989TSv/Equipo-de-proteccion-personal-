@@ -3,15 +3,37 @@
         font-size: 17px;
     }
 
+    .custom-card {
+
+    background: linear-gradient(to top, rgba(0, 0, 0, 8), rgba(255, 255, 255, 0));
+    border-radius: 16px;
+    box-shadow: 0 4px 10px rgba(255, 255, 255, 0);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(9.7px);
+    border: 1px solid rgba(255, 255, 255, 0);
+    font-weight: bold;
+
+    }
+
+    body {
+        margin: 0; /* elimina márgenes del body */
+        background-image: url('/img/fresnillo-plcminera-fresnillo.jpeg');
+        background-size: cover;       /* que cubra todo */
+        background-repeat: no-repeat; /* sin repetición */
+        background-position: center;  /* centrada */
+        background-attachment: fixed; /* se queda fija al hacer scroll */
+        min-height: 100vh;            /* siempre ocupa al menos la pantalla */
+        width: 100%;                  /* evita espacios laterales */
+    }
+
     .card {
         width: 90%;
         margin: 50 auto;
-        background-color: rgba(255, 255, 255, 0.8);
+        background-color: rgba(255, 255, 255, 255);
     }
 
     .card-header {
         background-color: #000;
-        color: #FFF;
         padding: 20px;
         font-size: 24px;
     }
@@ -27,6 +49,7 @@
         font-size: 16px;
     }
 
+
     .custom-btn {
         position: relative;
         overflow: hidden;
@@ -34,8 +57,9 @@
         color: #fff; /* Color del texto en el botón */
         padding: 10px 20px; /* Ajusta el relleno (padding) según tus necesidades */
         font-size: 16px; /* Ajusta el tamaño de la fuente según tus necesidades */
-        background-color: #ffA500; /* Color naranja del botón */
+        background-color: #2392c2; /* Color del botón */
         border: none; /* Elimina el borde del botón si lo hay */
+        
         transition: background-color 0.3s ease-in-out;
     }
     
@@ -77,6 +101,7 @@
     .custom-card {
         max-width: 100%; /* Ajusta el ancho máximo según tus necesidades */
         margin: 0 auto; /* Centra el card horizontalmente */
+        
     }
     
     .custom-label {

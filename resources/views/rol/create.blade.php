@@ -1,5 +1,5 @@
-<form action="{{ url('/empleado') }}" method="post" enctype="multipart/form-data">
+<form action="{{ url('/rol') }}" method="post" enctype="multipart/form-data">
     @csrf
-    @include('empleado.form')
+    @include('rol.form')
 
 </form>

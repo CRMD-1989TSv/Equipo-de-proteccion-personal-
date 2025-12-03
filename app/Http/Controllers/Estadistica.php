@@ -6,9 +6,10 @@ use Illuminate\Http\Request;
 use App\Models\kilometraje;
 use App\Models\empleado;
 use App\Models\departamentos;
-use App\Models\vehiculos;
+// use App\Models\vehiculos;
+use App○\Models\Epp;
 use App\Models\area;
-use App\Models\valeCombustible;
+use App\Models\valeEquipo;
 use App\Models\consumo;
 
 class Estadistica extends Controller
@@ -27,10 +28,10 @@ class Estadistica extends Controller
     {
         // Obtén los datos de consumo
         $consumo = consumo::all();
-        $vehiculos = vehiculos::all();
+        $Epp = Epp::all();
         $departamentos = departamentos::all();
 
-        return view('estadistica.index', compact('consumo', 'vehiculos', 'departamentos'));
+        return view('estadistica.index', compact('consumo', 'epps', 'departamentos'));
     }
 
     

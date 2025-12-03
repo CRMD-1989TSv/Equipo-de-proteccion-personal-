@@ -35,17 +35,17 @@
 <div class="row">
     <div class="col-md-12 ">
         <div class="card border-secondary mb-3">
-            <div class="card-header" style="background-color: #FF771F; color: white;">{{ __('Áreas') }}</div>
+            <div class="card-header" style="background-color: #1f93ffff; color: white;">{{ __('Áreas') }}</div>
             <div class="card-body ">
 
                 <div class="table-responsive">
                     <table id="tablaArea" class="table table-striped custom-table">
                         <thead>
-                            <tr style="background-color: #FF771F; color: white;">
+                            <tr style="background-color: #1f93ffff; color: white;">
                                 <th>Área</th>
-                                <th>Departamento del área</th>
+                                <th>Departamento</th>
                                 <th>Descripción</th>
-                                <th>Acciones</th>
+                                <th>Editar</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -63,8 +63,9 @@
                                     <td>
                                         <div class="container1">
                                             <a class="btn btn-primary" data-bs-toggle="modal"
-                                                data-bs-target="#modal{{ $dato->id }}"><i
-                                                    class="fas fa-pen-square"></i></a>
+                                                data-bs-target="#modal{{ $dato->id }}">
+                                                <i class="fa-solid fa-pen-to-square" style="color: #163edfff;"></i>
+                                            </a>
                                         </div>
                                         
                                         <!-- Modal -->

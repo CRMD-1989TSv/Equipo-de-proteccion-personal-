@@ -13,6 +13,7 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous" type="70cf02be0b65b144043f4959-text/javascript"></script>
     <script type="70cf02be0b65b144043f4959-text/javascript" src="https://cdn.datatables.net/v/bs4/dt-1.10.16/sc-1.4.3/sl-1.2.4/datatables.min.js"></script>
+<link href="{{ asset('/css/panel.css') }}" rel="stylesheet">
 
     <script type="70cf02be0b65b144043f4959-text/javascript">
     $(document).ready(function() {
@@ -46,12 +47,12 @@
 <div class="row">
     <div class="col-md-12">
         <div class="card border-secondary mb-3">
-            <div class="card-header"style="background-color: #FF771F; color: white;">{{ __('Usuarios') }}</div>
+            <div class="card-header"style="background-color: #1f93ffff; color: white;">{{ __('Usuarios') }}</div>
             <div class="card-body">
                 <div class="table-responsive">
                     <table id="tablaRol" class="table table-striped custom-table">
                         <thead>
-                            <tr class="text-center" style="background-color: #FF771F; color: white;">
+                            <tr class="text-center" style="background-color: #1f93ffff; color: white;">
                                 <th>Nombre</th>
                                 <th>Email</th>
                                 <th>Rol</th>
@@ -68,8 +69,8 @@
                                     <td>
                                         <div class="container1">
                                             <a class="btn btn-primary" data-bs-toggle="modal"
-                                                data-bs-target="#modalXo{{ $dato->id }}"><i class="fas fa-pen-square"
-                                                    style="color: #fafafa;"></i></a>
+                                                data-bs-target="#modalXo{{ $dato->id }}"><i class="fa-solid fa-user-pen"
+                                                    style="color: #163edfff;"></i></a>
                                         </div>
                                         <style>
                                             .container1 {

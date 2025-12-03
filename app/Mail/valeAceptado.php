@@ -9,7 +9,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
 
-use App\Models\valeCombustible;
+use App\Models\valeEquipo;
 
 class valeAceptado extends Mailable
 {
@@ -32,8 +32,8 @@ class valeAceptado extends Mailable
      */
     public function build()
     {
-        $valesRegistrados = valeCombustible::all();
-        $ultimoRegistro = valeCombustible::select('id')->orderBy('id', 'desc')->first();
+        $valesRegistrados = valeEquipo::all();
+        $ultimoRegistro = valeEquipo::select('id')->orderBy('id', 'desc')->first();
 
         return $this->view('mail.valeAceptado', compact('valesRegistrados', 'ultimoRegistro'));
     }

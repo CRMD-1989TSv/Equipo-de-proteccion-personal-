@@ -38,17 +38,19 @@
 <div class="row">
     <div class="col-md-12">
         <div class="card border-secondary mb-3">
-            <div class="card-header"style="background-color: #FF771F; color: white;">{{ __('Empleados') }}</div>
+            <div class="card-header"style="background-color: #1f93ffff; color: white;">{{ __('Empleados') }}</div>
             <div class="card-body">
                 <div class="table-responsive">
                     <table id="tablaEmpleado" class="table table-striped custom-table">
                         <thead>
-                            <tr class="text-center" style="background-color: #FF771F; color: white;">
+                            <tr class="text-center" style="background-color: #1f93ffff; color: white;">
                                 <th>Numero</th>
                                 <th>Nombre</th>
                                 <th>Puesto</th>
                                 <th>Departamento</th>
-                                <th>Acciones</th>
+                                <th>Area</th>
+                                <th>Unidad</th>
+                                <th>Editar</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -65,10 +67,21 @@
                                         @endforeach
                                     </td>
                                     <td>
+                                        @foreach ($area as $datoArea)
+                                            @if ($dato->empleadoArea == $datoArea->id)
+                                                {{ $datoArea->areaNombre }}
+                                            @endif
+                                        @endforeach
+                                    </td>
+                                    <td>{{ $dato->empleadoUnidad }}</td>
+                                    
+                                    <td>
                                         <div class="container1">
                                             <a class="btn btn-primary" data-bs-toggle="modal"
-                                                data-bs-target="#modalX{{ $dato->id }}"><i class="fas fa-pen-square"
-                                                    style="color: #fafafa;"></i></a>
+                                                data-bs-target="#modalX{{ $dato->id }}">
+                                                <i class="fa-solid fa-user-pen"
+                                                    style="color: #163edfff;"></i></a>
+
                                         </div>
                                         <style>
                                             .container1 {
@@ -80,6 +93,13 @@
 
                                             }
                                         </style>
+                                        <br>
+                                        <form action="{{ url('empleado/' . $dato->id) }}" method="post" class="text-center">
+                                            @csrf
+                                            {{method_field('DELETE') }}
+                                            <input type="submit" onclick="return confirm('¿Estás seguro de eliminar este Empleado?')"
+                                                value="Eliminar">
+                                        </form>
 
                                         <div class="modal fade" id="modalX{{ $dato->id }}" tabindex="-1"
                                             aria-labelledby="exampleModalLabel" aria-hidden="true">
@@ -99,8 +119,6 @@
                                                 </div>
                                             </div>
                                         </div>
-
-
                                     </td>
                                 </tr>
                             @endforeach

@@ -4,12 +4,12 @@
     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
     backdrop-filter: blur(9.7px);
     -webkit-backdrop-filter: blur(9.7px);
-    border: 0.1px solid rgba(255, 255, 255, 0.47);
+    border: 0.1px solid rgba(255, 255, 255, 0);
     font-weight: bold;
 }
 
 .table th {
-    background-color: orange;
+    background-color: rgb(16, 169, 224);
     color: #fff;
 
 }
@@ -23,4 +23,15 @@
 .btn:hover {
     background-color: whitesmoke;
     color: green;
+}
+
+body {
+    margin: 0; /* elimina márgenes del body */
+    background-image: url('/img/saucito.jpg');
+    background-size: cover;       /* que cubra todo */
+    background-repeat: no-repeat; /* sin repetición */
+    background-position: center;  /* centrada */
+    background-attachment: fixed; /* se queda fija al hacer scroll */
+    min-height: 100vh;            /* siempre ocupa al menos la pantalla */
+    width: 100%;                  /* evita espacios laterales */
 }

@@ -1,16 +1,16 @@
 @foreach($valesRegistrados as $vale)
 @if($vale->aceptadaPorMi && $vale->solicitadoPorMi)
 <script src="https://kit.fontawesome.com/1bf0086160.js" crossorigin="anonymous"></script>
-<title>Topo Email</title>
+<title>Ip Links Email</title>
 Vale Numero: {{ $vale->valeNumero }}
-Vale Economico: {{ $vale->valeEconomico }}
-Vale CC: {{ $vale->valeCc }}
+Vale Solicitante: {{ $vale->valeSolicitante }}
+Vale Area: {{ $vale->valeArea }}
 
 
 @endif
 @endforeach
 <script src="https://kit.fontawesome.com/1bf0086160.js" crossorigin="anonymous"></script>
-<title>Topo Email</title>
+<title>Ip Links Email</title>
 <style type="text/css">
     body {
         margin: 0;
@@ -36,18 +36,18 @@ Vale CC: {{ $vale->valeCc }}
     }
 
     .borderbottom {
-        border-bottom: 1px solid #f2eeed;
+        border-bottom: 1px solid #1678dfff;
     }
 
     .subhead {
         font-size: 15px;
-        color: #ffffff;
+        color: #458ebcff;
         font-family: sans-serif;
         letter-spacing: 10px;
     }
 
     .h1 {
-        color: #FF771F;
+        color: #15bbf7ff;
         font-family: sans-serif;
     }
 
@@ -99,7 +99,7 @@ Vale CC: {{ $vale->valeCc }}
     }
 
     .footercopy a {
-        color: #ffffff;
+        color: #54b6f7ff;
         text-decoration: underline;
     }
 
@@ -139,11 +139,12 @@ Vale CC: {{ $vale->valeCc }}
         <td>
             <table bgcolor="#ffffff" width="100%" class="content" align="center" cellpadding="0" cellspacing="0" border="0">
                 <tr>
-                    <td bgcolor="#242424" class="header">
+                    <td bgcolor="#6aade4ff" class="header">
                         <table width="100%" align="left" border="0" cellpadding="0" cellspacing="0">
                             <tr>
                                 <td height="70" style="padding: 0 2px 2px 0;">
-                                    <img class="fix" src="/img/LogoBlanco.png" width="100" height="100" border="0" alt="" />
+                                    <img class="fix" src="img/ipletrasblco.png" width="100" height="100" border="0" alt="" />
+
                                 </td>
                             </tr>
                         </table>
@@ -159,7 +160,7 @@ Vale CC: {{ $vale->valeCc }}
                                         </tr>
                                         <tr>
                                             <td class="h1" style="padding: 5px 0 0 0;">
-                                                Vale de combustible
+                                                Vale de EPP
                                             </td>
                                         </tr>
                                     </table>
@@ -173,13 +174,13 @@ Vale CC: {{ $vale->valeCc }}
                         <table width="100%" border="0" cellspacing="0" cellpadding="0">
                             <tr>
                                 <td class="h2">
-                                    {{$vale->valeMarca}}
+                                    {{$vale->valeNumeroepp}}
                                 </td>
                             </tr>
                             <tr>
                                 <td class="bodycopy">
-                                    Servicios y Equipos TOPO S.A de C.V ha solicitado <strong> {{$vale->valeCantidad}} </strong> de combustible para el <strong> {{$vale->valeModelo}} </strong> con <strong> Numero Economico {{$vale->valeEconomico}} </strong>
-                                    y <strong> placas {{$vale->valePlacas}}</strong>.
+                                    IP Links Telecomunicaciones ha solicitado: <strong> {{$vale->valeEnombre}} </strong> de EPP con medida <strong> {{$vale->valeTalla}} </strong> con el <strong> Numero Economico {{$vale->valeNumeroepp}} </strong>
+                                    y <strong> solicitando solamente: {{$vale->valeUnidades}} pieza </strong>.
                                 </td>
                             </tr>
                         </table>
@@ -198,12 +199,8 @@ Vale CC: {{ $vale->valeCc }}
                                         </tr>
                                         <tr>
                                             <td style="padding: 20px 0 0 0;">
-                                                <table class="buttonwrapper" bgcolor="#FF771F" border="0" cellspacing="0" cellpadding="0">
-                                                    <tr>
-                                                        <td class="button" height="45">
-                                                            <a href="{{ route('informePDF', ['id' => $vale->id]) }}" >Descargar Vale</a>
-                                                        </td>
-                                                    </tr>
+                                                <table class="buttonwrapper" bgcolor="#19a1f6ff" border="0" cellspacing="0" cellpadding="0">
+                                                   
                                                 </table>
                                             </td>
                                         </tr>
@@ -214,11 +211,11 @@ Vale CC: {{ $vale->valeCc }}
                     </td>
                 </tr>
                 <tr>
-                    <td class="footer" bgcolor="#242424">
+                    <td class="footer" bgcolor="#519de8ff">
                         <table width="100%" border="0" cellspacing="0" cellpadding="0">
                             <tr>
                                 <td align="center" class="footercopy">
-                                    Servicios y Equipos TOPO S.A. de C.V<br />
+                                    Ip Links Telecomunicaciones<br />
                                 </td>
                             </tr>
                         </table>

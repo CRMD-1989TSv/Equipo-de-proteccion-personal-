@@ -66,7 +66,7 @@
     let chartz1;
     let datosIniciales = <?php echo json_encode($vale) ?>;
     let datosInicialesTabla2 = <?php echo json_encode($vale) ?>;
-    let departamentos = <?php echo json_encode($departamento) ?>;
+    let empleados = <?php echo json_encode($empleado) ?>;
 
     // Actualiza las gráficas y la tabla principal
     function actualizarGraficasYTabla(datosFiltrados) {
@@ -76,7 +76,7 @@
 
         const ValeContador1 = {};
         ValesAceptados1.forEach(item => {
-            const centroCostos = item.valeEconomico;
+            const centroCostos = item.valeEnombre;
             ValeContador1[centroCostos] = (ValeContador1[centroCostos] || 0) + 1;
         });
 
@@ -125,7 +125,7 @@
                     x: {
                         title: {
                             display: true,
-                            text: 'Vehículos',
+                            text: 'Equipo de Proteccion Personal',
                             font: {
                                 weight: 'bold',
                                 size: 14
@@ -138,12 +138,12 @@
         // Actualizar gráfica 2
         const ctxz1 = document.getElementById('myChartz1');
 
-        const uniqueValeCostos = Array.from(new Set(ValesAceptados1.map(item => item.valeCc)));
+        const uniqueValeCostos = Array.from(new Set(ValesAceptados1.map(item => item.valeUnidad)));
 
         const data = {};
 
         uniqueValeCostos.forEach(valeCostos => {
-            const valesPorCentroCostos = ValesAceptados1.filter(item => item.valeCc === valeCostos);
+            const valesPorCentroCostos = ValesAceptados1.filter(item => item.valeUnidad === valeCostos);
             data[valeCostos] = valesPorCentroCostos.length;
         });
 
@@ -191,7 +191,7 @@
                     x: {
                         title: {
                             display: true,
-                            text: 'Centro de Costos',
+                            text: 'Unidad Minera',
                             font: {
                                 weight: 'bold',
                                 size: 14
@@ -208,20 +208,19 @@
         table.classList.add('table');
         const thead = document.createElement('thead');
         const headerRow = document.createElement('tr');
+
         const headerEco = document.createElement('th');
         headerEco.textContent = 'No.eco';
-        const headerMarca = document.createElement('th');
-        headerMarca.textContent = 'Marca';
-        const headerModelo = document.createElement('th');
-        headerModelo.textContent = ' Modelo ';
-        const headerCombustible = document.createElement('th');
-        headerCombustible.textContent = 'Combustible';
+        const headerNombre = document.createElement('th');
+        headerNombre.textContent = 'Nombre';
+        const headerTalla = document.createElement('th');
+        headerTalla.textContent = 'Talla';
         const headerVales = document.createElement('th');
         headerVales.textContent = 'Vales';
+
         headerRow.appendChild(headerEco);
-        headerRow.appendChild(headerMarca);
-        headerRow.appendChild(headerModelo);
-        headerRow.appendChild(headerCombustible);
+        headerRow.appendChild(headerNombre);
+        headerRow.appendChild(headerTalla);
         headerRow.appendChild(headerVales);
         thead.appendChild(headerRow);
         table.appendChild(thead);
@@ -233,26 +232,23 @@
         sortedGroupedData.forEach(item => {
             const row = document.createElement('tr');
             const cellEco = document.createElement('td');
-            const cellMarca = document.createElement('td');
-            const cellModelo = document.createElement('td');
-            const cellCombustible = document.createElement('td');
+            const cellNombre = document.createElement('td');
+            const cellTalla = document.createElement('td');
             const cellVales = document.createElement('td');
 
             // Agrega una clase para centrar solo esta celda
             cellEco.classList.add('text-center');
-            cellCombustible.classList.add('text-center');
+            cellTalla.classList.add('text-center');
             cellVales.classList.add('text-center');
 
-            cellEco.textContent = item.valeEconomico;
-            cellMarca.textContent = item.valeMarca;
-            cellModelo.textContent = item.valeModelo;
-            cellCombustible.textContent = item.valeCombustible;
+            cellEco.textContent = item.valeNumeroepp;
+            cellNombre.textContent = item.valeEnombre;
+            cellTalla.textContent = item.valeTalla;
             cellVales.textContent = item.count;
 
             row.appendChild(cellEco);
-            row.appendChild(cellMarca);
-            row.appendChild(cellModelo);
-            row.appendChild(cellCombustible);
+            row.appendChild(cellNombre);
+            row.appendChild(cellTalla);
             row.appendChild(cellVales);
             tbody.appendChild(row);
         });
@@ -262,18 +258,20 @@
         tableContainer.innerHTML = '';
         tableContainer.appendChild(table);
 
+
         // Actualiza segunda tabla
         actualizarTabla2(datosInicialesTabla2);
     }
 
-    const departamentoMap = {};
-    departamentos.forEach(depto => {
-        departamentoMap[depto.id] = depto.departamentoNombre;
-    });
+    const empleadoMap = {};
+    empleados.forEach(emple => {
+    empleadoMap[emple.empleadoNumero] = emple.empleadoNombre;
+});
 
 
-    function obtenerNombreDepartamento(deptoNumero) {
-        return departamentoMap[deptoNumero] || 'Desconocido';
+
+    function obtenerNombreEmpleado(empleNumero) {
+        return empleadoMap[empleNumero] || 'Desconocido';
     }
 
 
@@ -285,17 +283,22 @@
         table2.classList.add('table');
         const thead2 = document.createElement('thead');
         const headerRow2 = document.createElement('tr');
-        const headerDepartamento = document.createElement('th');
-        headerDepartamento.textContent = 'Departamento';
-        const headerArea = document.createElement('th');
-        headerArea.textContent = 'Área';
-        const headerValeCc = document.createElement('th');
-        headerValeCc.textContent = 'C.C';
+
+        const headerEcoempleado = document.createElement('th');
+        headerEcoempleado.textContent = 'No. empleado';
+
+        const headerNomb = document.createElement('th');
+        headerNomb.textContent = 'Nombre';
+
+        const headerVunidad = document.createElement('th');
+        headerVunidad.textContent = 'Unidad';
+
         const headerVales2 = document.createElement('th');
         headerVales2.textContent = 'Vales';
-        headerRow2.appendChild(headerDepartamento);
-        headerRow2.appendChild(headerArea);
-        headerRow2.appendChild(headerValeCc);
+
+        headerRow2.appendChild(headerEcoempleado);
+        headerRow2.appendChild(headerNomb);
+        headerRow2.appendChild(headerVunidad);
         headerRow2.appendChild(headerVales2);
         thead2.appendChild(headerRow2);
         table2.appendChild(thead2);
@@ -306,20 +309,20 @@
 
         groupedData2.forEach(item => {
             const row = document.createElement('tr');
-            const cellDepartamento = document.createElement('td');
-            const cellArea = document.createElement('td');
-            const cellValeCc = document.createElement('td');
+            const cellEcoempleado = document.createElement('td');
+            const cellNomb = document.createElement('td');
+            const cellVunidad = document.createElement('td');
             const cellVales2 = document.createElement('td');
 
-            cellDepartamento.textContent = obtenerNombreDepartamento(item.valeDepartamento);
-            cellArea.textContent = item.valeArea;
-            cellValeCc.textContent = item.valeCc;
+            cellNomb.textContent = obtenerNombreEmpleado(item.valeNumero);
+            cellEcoempleado.textContent = item.valeNumero;
+            cellVunidad.textContent = item.valeUnidad;
             cellVales2.classList.add('text-center');
             cellVales2.textContent = item.count;
 
-            row.appendChild(cellDepartamento);
-            row.appendChild(cellArea);
-            row.appendChild(cellValeCc);
+            row.appendChild(cellEcoempleado);
+            row.appendChild(cellNomb);
+            row.appendChild(cellVunidad);
             row.appendChild(cellVales2);
             tbody2.appendChild(row);
         });
@@ -334,7 +337,7 @@
     function groupDataByEconomico(data) {
         const groupedData = [];
         data.forEach(item => {
-            const existingItem = groupedData.find(groupedItem => groupedItem.valeEconomico === item.valeEconomico);
+            const existingItem = groupedData.find(groupedItem => groupedItem.valeNumeroepp === item.valeNumeroepp);
             if (existingItem) {
                 existingItem.count++;
             } else {
@@ -348,14 +351,14 @@
         return groupedData;
     }
 
-    // Agrupa los datos por Departamento, Área y ValeCc
+    // Agrupa los datos por Numero Empleado, Solicitante y Unidad
     function groupDataByDepartamentoAreaValeCc(data) {
         const groupedData = [];
         data.forEach(item => {
             const existingItem = groupedData.find(groupedItem =>
-                groupedItem.valeDepartamento === item.valeDepartamento &&
-                groupedItem.valeArea === item.valeArea &&
-                groupedItem.valeCc === item.valeCc
+                groupedItem.valeNumero === item.valeNumero &&
+                groupedItem.valeSolicitante === item.valeSolicitante &&
+                groupedItem.valeUnidad === item.valeUnidad
             );
             if (existingItem) {
                 existingItem.count++;

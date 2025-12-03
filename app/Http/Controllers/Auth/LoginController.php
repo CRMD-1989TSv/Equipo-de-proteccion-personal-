@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
+use Illuminate\Support\Facades\Auth;
 
 class LoginController extends Controller
 {
@@ -13,25 +13,40 @@ class LoginController extends Controller
     | Login Controller
     |--------------------------------------------------------------------------
     |
-    | This controller handles authenticating users for the application and
-    | redirecting them to your home screen. The controller uses a trait
-    | to conveniently provide its functionality to your applications.
+    | Este controlador maneja la autenticación de usuarios y la redirección
+    | dependiendo de su rol (superAdmin, admin o empleado).
     |
     */
 
     use AuthenticatesUsers;
 
     /**
-     * Where to redirect users after login.
+     * Sobrescribimos la redirección después del login.
      *
-     * @var string
+     * @return string
      */
-    protected $redirectTo = RouteServiceProvider::HOME;
+    protected function redirectTo()
+    {
+        $registrerRol = Auth::user()->role; // O cambia a 'rol' si tu columna se llama así
+
+        if ($registrerRol === 'superAdmin' || $registrerRol === 'admin') {
+            // Redirige al panel de control
+            return route('panel.index');
+        }
+
+        if ($registrerRol === 'empleado') {
+            // Redirige a la sección de vales de combustible
+            return route('valeEquipo.create');
+        }
+
+        // Si el rol no coincide, redirige al login
+        return route('login');
+    }
 
     /**
-     * Create a new controller instance.
+     * Crear una nueva instancia del controlador.
      *
-     * @return void
+     * Aplica el middleware 'guest' excepto para logout.
      */
     public function __construct()
     {

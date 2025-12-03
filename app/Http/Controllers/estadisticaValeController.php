@@ -5,10 +5,9 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\empleado;
 use App\Models\departamentos;
-use App\Models\vehiculos;
+use App\Models\EPP;
 use App\Models\area;
-use App\Models\valeCombustible;
-
+use App\Models\valeEquipo;
 class estadisticaValeController extends Controller
 {
     /**
@@ -23,11 +22,12 @@ class estadisticaValeController extends Controller
 
     public function index()
     {
-        $vale = valeCombustible::all();
+        $vale = valeEquipo::all();
         $departamento = departamentos::all();
         $empleado = empleado::all();
+        $equipo = EPP::all();
 
-        return view('estadisticasVale.index',compact('vale','departamento','empleado'));
+        return view('estadisticasVale.index',compact('vale','departamento','empleado','equipo'));
     }
 
     /**

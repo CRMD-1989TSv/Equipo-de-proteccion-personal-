@@ -24,8 +24,25 @@
                                 </option>
                             @endforeach
                         </select>
+                        
+                        <label for="empleadoArea" class="mb-3">Area:</label>
+                        <select class="form-select mb-3" aria-label="Default select example" name="empleadoArea"
+                            id="empleadoArea">
+                            @foreach ($area as $datoArea)
+                                <option value="{{ $datoArea->id }}">{{ $datoArea->areaNombre }}                       
+                                </option>
+                            @endforeach
+                        </select>
+
+                        <label for="empleadoUnidad" class="mb-3">Unidad:</label>
+                        <input type="text" value="{{ $dato->empleadoUnidad }}" placeholder="" class="form-control mb-3"
+                            name="empleadoUnidad" id="empleadoUnidad">
+                        <br>
+
                         <div class="text-center">
-                            <input class="btn btn-primary" type="submit">
+                            <button class="btn btn-success" type="submit">
+                             <i class="fa fa-save"></i> Actualizar
+                            </button>
                         </div>
                     </div>
                 </div>

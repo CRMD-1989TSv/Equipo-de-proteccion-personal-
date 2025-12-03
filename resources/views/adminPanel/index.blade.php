@@ -3,6 +3,8 @@
 @section('content')
 <link href="{{ asset('/css/panel.css') }}" rel="stylesheet">
 <link href="{{ asset('/css/card.css') }}" rel="stylesheet">
+
+
 <script src="resources/js/scroll.js"></script>
 
 <div class="container ">
@@ -13,9 +15,8 @@
 
                 <div class="icon-container shadow-sm p-3 mb-5 bg-body-tertiary rounded ">
                     <div class="icon-box" data-bs-toggle="collapse" data-bs-toggle="collapse" data-bs-target="#flush-collapserRol" aria-expanded="false" aria-controls="flush-collapserRol" onclick="changeIconColor('icon5')">
-                        <i id="icon5" class="fas fa-user-tie">
+                        <i class="fa-solid fa-user"></i>
                             <p class="icon-label">Usuario</p>
-
                         </i>
 
                     </div>
@@ -25,12 +26,14 @@
                         </i>
 
                     </div>
+
                     <div class="icon-box" data-bs-toggle="collapse" data-bs-target="#flush-collapseTwo" aria-expanded="false" aria-controls="flush-collapseTwo" onclick="changeIconColor('icon2')">
-                        <i id="icon2" class="fas fa-truck">
-                            <p class="icon-label">Vehículo</p>
+                        <i class="fa-solid fa-shirt"></i>
+                            <p class="icon-label">EPP</p>
                         </i>
 
-                    </div>
+                    </div> 
+                  
                     <div class="icon-box" data-bs-toggle="collapse" data-bs-target="#flush-collapseThree" aria-expanded="false" aria-controls="flush-collapseThree" onclick="changeIconColor('icon3')">
                         <i id="icon3" class="fas fa-cogs">
                             <p class="icon-label ">Área</p>
@@ -38,7 +41,7 @@
 
                     </div>
                     <div class="icon-box" data-bs-toggle="collapse" data-bs-target="#flush-collapseFour" aria-expanded="false" aria-controls="flush-collapseFour" onclick="changeIconColor('icon4')">
-                        <i id="icon4" class="fas fa-cog">
+                        <i class="fa-solid fa-wrench"></i>
                             <p class="icon-label">Departamento</p>
                         </i>
 
@@ -87,10 +90,10 @@
                         <div class="accordion-body">
                             <div class="row">
                                 <div class="col-md-3 panel-left">
-                                    @include('vehiculo.create')
+                                    @include('epp.create')
                                 </div>
                                 <div class="col-md-9 panel-right">
-                                    @include('vehiculo.index')
+                                    @include('epp.index')
                                 </div>
                             </div>
                         </div>
@@ -146,11 +149,11 @@
         // Si hay un botón previamente seleccionado, quita su estilo de selección
         if (lastSelectedButtonId) {
             var lastSelectedButton = document.getElementById(lastSelectedButtonId);
-            lastSelectedButton.classList.remove('icon-orange');
+            lastSelectedButton.classList.remove('icon-blue');
         }
 
         // Aplica el estilo al icono del botón actual
-        currentButton.classList.add('icon-orange');
+        currentButton.classList.add('icon-blue');
 
         // Actualiza la variable para el último botón seleccionado
         lastSelectedButtonId = iconId;

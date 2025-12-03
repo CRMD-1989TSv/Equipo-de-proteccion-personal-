@@ -1,15 +1,15 @@
 @extends('layouts.app')
 
-<link href="{{ asset('/css/login.css') }}" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lato&display=swap" rel="stylesheet">
+<link href="{{ asset('/css/login.css') }}" rel="stylesheet">
 
 
 @section('content')
-    <div class="container text-white text-center" style="background-color: rgba(0, 0, 0, 0.7); font-size: 18px;">
+    <div class="container text-white text-center" style="background-color: rgba(0, 0, 0, 0.5); font-size: 18px;">
         <div class="row justify-content-center">
             <div class="col-md-9">
                 <div class="card custom-card">
-                    <div class="card-header text-dark">{{ __('Iniciar sesión') }}&nbsp;&nbsp;<i class="fas fa-users" style="color: #ff7300;"></i></div>
+                    <div class="card-header text-dark">{{ __('Iniciar sesión') }}&nbsp;&nbsp;<i class="fas fa-users" style="color: #1b88d0ff;"></i></div>
 
                     <div class="card-body">
                         <form method="POST" action="{{ route('login') }}">
@@ -60,17 +60,25 @@
                                 </div>
                             </div>
 
-                            <div class="mb-3">
-                                <button id="customButton" type="submit" class="custom-btn btn-7 orange-btn">
-                                    {{ __('Login') }}
-                                </button>
+                                <div class="mb-3 d-flex justify-content-center gap-2">
+                                    <button id="customButton" type="submit" class="custom-btn btn-7 blue-btn">
+                                        {{ __('Login') }}
+                                    </button>
+
+                                    @if (Route::has('register'))
+                                        <a href="{{ route('register') }}" class="custom-btn btn-7 blue-btn">
+                                            {{ __('Register') }}
+                                        </a>
+                                    @endif
+                                </div>
 
                                 @if (Route::has('password.request'))
-                                    <a class="btn btn-link" href="{{ route('password.request') }}">
-                                        {{ __('Forgot Your Password?') }}
-                                    </a>
+                                    <div class="mt-2">
+                                        <a class="btn btn-link" href="{{ route('password.request') }}">
+                                            {{ __('Forgot Your Password?') }}
+                                        </a>
+                                    </div>
                                 @endif
-                            </div>
 
 
                         </form>

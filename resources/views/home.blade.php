@@ -5,10 +5,10 @@
     <div class="row justify-content-center">
         <div class="col-md-8">
             <div class="card">
-                <div class="card-header">{{ __('Dashboard') }}</div>
+                <div class="card-header">{{ __('Bienvenido') }}</div>
 
                 <div class="card-body">
-                    {{ __('You are logged in!') }}
+                    {{ __('Has iniciado sesión, Actualiza la pagina para acceder!') }}
                 </div>
             </div>
         </div>

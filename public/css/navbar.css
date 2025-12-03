@@ -4,7 +4,7 @@
 
 :root {
     --primary-color: #242424;
-    --secondary-color: #FF771F;
+    --secondary-color: #1fadff;
     --text-color: #fff;
 }
 
@@ -234,7 +234,7 @@
     }
     .navbar-custom .navbar-navigation ul > li > a {
         padding: 12px 15px;
-        border-bottom: 1px solid rgba(255,255,255,0.2);
+        border-bottom: 1px solid rgba(255,255,255,0);
         font-size: 12px;
     }
     .navbar-custom .navbar-navigation ul > li > .sub-menu{
@@ -254,3 +254,143 @@
         padding: 14px 20px 12px 40px;
     }
 }
+
+/* =========================================================
+   MENÚ RESPONSIVE SIN JAVASCRIPT (checkbox + label)
+   ========================================================= */
+.menu-toggle-checkbox {
+    display: none;
+}
+
+/* Menú base en escritorio */
+@media (min-width: 992px) {
+    .navbar-custom .navbar-navigation {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+    }
+}
+
+/* Menú móvil controlado por checkbox */
+@media (max-width: 991px) {
+    .navbar-custom .navbar-navigation {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background-color: #222;
+    }
+
+    /* Mostrar menú cuando el checkbox está activado */
+    .menu-toggle-checkbox:checked ~ .navbar-navigation {
+        display: flex;
+        animation: slideDown 0.3s ease forwards;
+    }
+
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Animación del ícono de hamburguesa */
+    .menu-toggle-checkbox:checked + .navbar-nav-toggle span {
+        background-color: transparent;
+    }
+    .menu-toggle-checkbox:checked + .navbar-nav-toggle span::before {
+        transform: translateY(0) rotate(45deg);
+    }
+    .menu-toggle-checkbox:checked + .navbar-nav-toggle span::after {
+        transform: translateY(0) rotate(-45deg);
+    }
+}
+
+/* ==========================================
+   CORRECCIÓN: Reset al cambiar tamaño
+   ========================================== */
+@media (min-width: 992px) {
+    .menu-toggle-checkbox {
+        display: none !important;
+    }
+    .navbar-nav-toggle {
+        display: none;
+    }
+    .navbar-custom .navbar-navigation {
+        display: flex !important;
+        flex-direction: row;
+        justify-content: flex-end;
+        align-items: center;
+    }
+    .menu-toggle-checkbox:checked {
+        all: unset;
+        display: none;
+    }
+}
+@media (max-width: 991px) {
+    .navbar-nav-toggle {
+        display: flex;
+    }
+}
+
+/* ✅ AGREGADO: CSS para navbar responsive */
+    
+        .menu-toggle-checkbox {
+            display: none;
+        }
+
+        .navbar-nav-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            gap: 5px;
+        }
+
+        .navbar-nav-toggle span,
+        .navbar-nav-toggle::before,
+        .navbar-nav-toggle::after {
+            content: "";
+            display: block;
+            height: 3px;
+            width: 100%;
+            background-color: white;
+            transition: 0.3s ease;
+        }
+
+        @media (max-width: 991px) {
+            .navbar-nav-toggle {
+                display: flex;
+            }
+
+            .navbar-navigation {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background-color: #004080;
+            }
+
+            .menu-toggle-checkbox:checked~.navbar-navigation {
+                display: flex;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .navbar-navigation {
+                display: flex !important;
+                flex-direction: row;
+                justify-content: flex-end;
+                align-items: center;
+            }
+
+            .menu-toggle-checkbox {
+                display: none !important;
+            }
+        }

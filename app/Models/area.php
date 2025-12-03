@@ -8,4 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class area extends Model
 {
     use HasFactory;
+
+    
 }
